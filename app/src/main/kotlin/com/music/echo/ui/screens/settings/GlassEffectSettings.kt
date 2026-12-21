@@ -93,10 +93,10 @@ fun GlassEffectSettings(
   scrollBehavior: TopAppBarScrollBehavior,
 ) {
   val (globalEnabled, onGlobalEnabledChange) =
-    rememberPreference(LiquidGlassGlobalEnabledKey, defaultValue = false)
+    rememberPreference(LiquidGlassGlobalEnabledKey, defaultValue = true)
   val (vibrancy, onVibrancyChange) = rememberPreference(LiquidGlassVibrancyKey, defaultValue = 1f)
   val (blurRadius, onBlurRadiusChange) =
-    rememberPreference(LiquidGlassBlurRadiusKey, defaultValue = 8f)
+    rememberPreference(LiquidGlassBlurRadiusKey, defaultValue = 3.5f)
   val (lensHeight, onLensHeightChange) =
     rememberPreference(LiquidGlassLensHeightKey, defaultValue = 0.5f)
   val (lensAmount, onLensAmountChange) =
@@ -122,7 +122,7 @@ fun GlassEffectSettings(
       Color(surfaceTintColorInt)
     }
   val (surfaceOpacity, onSurfaceOpacityChange) =
-    rememberPreference(LiquidGlassSurfaceOpacityKey, defaultValue = 0.4f)
+    rememberPreference(LiquidGlassSurfaceOpacityKey, defaultValue = 0.12f)
   val (textColorInt, onTextColorChange) =
     rememberPreference(LiquidGlassTextColorKey, defaultValue = 0)
   val adaptiveTextColor =
