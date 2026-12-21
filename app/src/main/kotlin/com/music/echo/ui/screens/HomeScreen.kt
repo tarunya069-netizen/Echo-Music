@@ -846,8 +846,46 @@ fun HomeScreen(
         modifier = Modifier.hapticScrollEdge(lazylistState),
         contentPadding = LocalPlayerAwareWindowInsets.current.asPaddingValues(),
       ) {
-        // No greeting header: Home opens on its filters, as YouTube Music does, with "Surprise me"
-        // as the first of them.
+        // suuui67Music identity header: compact, monochrome and typography-led.
+        item(key = "suuui67_brand_header") {
+          Row(
+            modifier =
+              Modifier.fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+          ) {
+            Box(
+              modifier =
+                Modifier.size(36.dp)
+                  .clip(RoundedCornerShape(11.dp))
+                  .background(MaterialTheme.colorScheme.onSurface),
+              contentAlignment = Alignment.Center,
+            ) {
+              Text(
+                text = "67",
+                color = MaterialTheme.colorScheme.surface,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Black,
+              )
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+              Text(
+                text = "suuui67Music",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+              )
+              Text(
+                text = "YOUR SOUND. YOUR SPACE.",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                letterSpacing = 1.5.sp,
+              )
+            }
+          }
+        }
+
+        // Home opens on its filters, with "Surprise me" as the first filter.
         item(key = "home_chips") {
           ChipsRow(
             chips =
