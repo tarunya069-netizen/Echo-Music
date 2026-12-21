@@ -138,3 +138,13 @@ When enabled via **Settings → Appearance → Theme** (`Nothing` OLED Dark or `
   * Signature accent (`NothingRed` `#D71921`): used strictly for active navigation dot indicators, play/pause ring highlights, seekbar progress tips, switches, live dot badges, active queue indicators, and liked-heart accents. Album art remains the sole rich color element; Liquid Glass, full-screen rainbow blur, and dynamic album color extraction are disabled.
 * **Typography (`NothingFonts` / `NothingTextStyles`):** `DotGothic16` uppercase (`0.06em`–`0.1em` tracking) for display titles and section headers, `Inter` for track titles and body text, and `JetBrains Mono` with `tnum` tabular figures for durations, codec badges, and zero-padded track indices (`01`, `02`, `03`).
 * **Geometry & Components (`NothingComponents.kt`):** Full pills (`CircleShape`), circular transport buttons, `20–24.dp` flat bordered cards with `0.dp` shadow/elevation, `NothingDottedDivider` (`· · · · ·`), `NothingDottedSeekbar` (solid elapsed line, Nothing Red thumb, dotted remaining track for seekbar and volume controls), `NothingDotEqualizer`, `NothingArtworkFrame` (crop marks + `1.dp` border), `NothingSwitch` / `EchoSwitch`, floating pill nav bars, and `NothingCircularProgressArtwork` circular mini-player progress ring with red progress dot.
+
+## suuui67Music fork identity
+
+The fork uses a compact, high-contrast monochrome identity layered onto the existing Nothing-inspired design language. The Home lockup uses a small inverse rounded-square "67" mark, bold `suuui67Music`, and the spaced uppercase tagline `YOUR SOUND. YOUR SPACE.` It is intentionally compact so the existing music shelves, filters and personalized content remain the focus.
+
+The About identity reads `suuui67Music` with a quiet `Built by Tarunya` credit. Keep the upstream Echo Music foundation and contributor attribution visible and accurate.
+
+### Liquid Glass initial profile
+
+Retain the actual `Modifier.liquidGlass()` backdrop pipeline, including its blur, color controls, lens refraction, specular highlight and depth/shadow effects. The default profile is now low-blur (3.5 dp) and highly transparent (0.12 surface opacity), with the master switch enabled on supported non-Nothing-theme surfaces. The existing settings and live preview remain the source of truth for user customization. Android versions below 12 continue to use the existing graceful fallback.

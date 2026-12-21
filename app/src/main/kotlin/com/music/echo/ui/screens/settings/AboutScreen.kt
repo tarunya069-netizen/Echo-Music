@@ -335,10 +335,15 @@ private fun AboutAppCard() {
     Spacer(Modifier.height(4.dp))
 
     Text(
-      text = if (rotation <= 90f) "Echo Music" else "Developed by Aditya",
+      text = if (rotation <= 90f) "suuui67Music" else "Powered by Echo Music",
       style = MaterialTheme.typography.titleLarge,
       fontWeight = FontWeight.Bold,
       color = MaterialTheme.colorScheme.onSurface,
+    )
+    Text(
+      text = if (rotation <= 90f) "Built by Tarunya" else "Open-source foundation",
+      style = MaterialTheme.typography.labelMedium,
+      color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
     Row(
       horizontalArrangement = Arrangement.spacedBy(6.dp),

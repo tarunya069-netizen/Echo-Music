@@ -1244,10 +1244,10 @@ class MainActivity : ComponentActivity() {
           }
 
         val (liquidGlassGlobalEnabled) =
-          rememberPreference(LiquidGlassGlobalEnabledKey, defaultValue = false)
+          rememberPreference(LiquidGlassGlobalEnabledKey, defaultValue = true)
         val (liquidGlassVibrancy) = rememberPreference(LiquidGlassVibrancyKey, defaultValue = 1f)
         val (liquidGlassBlurRadius) =
-          rememberPreference(LiquidGlassBlurRadiusKey, defaultValue = 8f)
+          rememberPreference(LiquidGlassBlurRadiusKey, defaultValue = 3.5f)
         val (liquidGlassLensHeight) =
           rememberPreference(LiquidGlassLensHeightKey, defaultValue = 0.5f)
         val (liquidGlassLensAmount) =
@@ -1259,7 +1259,7 @@ class MainActivity : ComponentActivity() {
         val (liquidGlassSurfaceTintColorInt) =
           rememberPreference(LiquidGlassSurfaceTintColorKey, defaultValue = 0)
         val (liquidGlassSurfaceOpacity) =
-          rememberPreference(LiquidGlassSurfaceOpacityKey, defaultValue = 0.4f)
+          rememberPreference(LiquidGlassSurfaceOpacityKey, defaultValue = 0.12f)
         val (liquidGlassTextColorInt) =
           rememberPreference(LiquidGlassTextColorKey, defaultValue = 0)
         val (liquidGlassPlayerEnabled) =
