@@ -1,11 +1,19 @@
 package echo.music.iad1tya.playback.queues
 
 import androidx.media3.common.MediaItem
+import com.music.innertube.models.WatchEndpoint.WatchEndpointMusicSupportedConfigs.WatchEndpointMusicConfig.Companion.MUSIC_VIDEO_TYPE_PODCAST_EPISODE
 import echo.music.iad1tya.extensions.metadata
 import echo.music.iad1tya.models.MediaMetadata
 
 interface Queue {
   val preloadItem: MediaMetadata?
+
+  /**
+   * What this queue plays from, to remember settings for it (the DJ mix): "yt-playlist:<id>",
+   * "local-playlist:<id>", "album:<id>", "radio:<videoId>"... Null for a queue of no lasting source.
+   */
+  val sourceKey: String?
+    get() = null
 
   suspend fun getInitialStatus(): Status
 
@@ -80,7 +88,12 @@ fun List<MediaItem>.filterExplicit(enabled: Boolean = true, keepMediaId: String?
 
 fun List<MediaItem>.filterVideoSongs(disableVideos: Boolean = false, keepMediaId: String? = null) =
   if (disableVideos) {
-    filterNot { it.mediaId != keepMediaId && it.metadata?.isVideoSong == true }
+    // Podcast episodes are video-typed but are audio content, so keep them.
+    filterNot {
+      it.mediaId != keepMediaId &&
+        it.metadata?.isVideoSong == true &&
+        it.metadata?.musicVideoType != MUSIC_VIDEO_TYPE_PODCAST_EPISODE
+    }
   } else {
     this
   }
